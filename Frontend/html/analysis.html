@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Upload a resume and add a job description to prepare an analysis.">
+  <title>New analysis - Resume Analyzer</title>
+  <link rel="stylesheet" href="../css/app.css">
+</head>
+<body>
+  <header class="app-header">
+    <a class="brand" href="index.html">Resume Analyzer</a>
+    <nav class="app-nav" aria-label="Main navigation">
+      <a href="dashboard.html">Dashboard</a>
+      <a class="active" href="analysis.html" aria-current="page">New analysis</a>
+      <a href="result.html">Results</a>
+    </nav>
+    <a class="header-link" href="login.html" data-log-out>Log out</a>
+  </header>
+
+  <main class="app-container app-container-narrow">
+    <div class="breadcrumbs"><a href="dashboard.html">Dashboard</a><span aria-hidden="true">/</span><span>New analysis</span></div>
+    <section class="page-heading compact-heading">
+      <div>
+        <p class="eyebrow">RESUME MATCHING</p>
+        <h1>Analyze a job match</h1>
+        <p class="page-intro">Add your resume and the job description to prepare a comparison.</p>
+      </div>
+    </section>
+
+    <form id="analysis-form" class="content-card analysis-form">
+      <div class="form-section">
+        <div class="form-section-heading">
+          <span class="step-number">1</span>
+          <div>
+            <h2>Upload your resume</h2>
+            <p>Choose a PDF file. Make sure the text can be selected in the document.</p>
+          </div>
+        </div>
+        <label class="upload-area" for="resume-file">
+          <span class="upload-symbol" aria-hidden="true">/span>
+          <span class="upload-title">Choose a resume PDF</span>
+          <span class="upload-help">PDF format, up to 10 MB</span>
+          <input id="resume-file" name="resume" type="file" accept=".pdf,application/pdf" required>
+        </label>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-heading">
+          <span class="step-number">2</span>
+          <div>
+            <h2>Add the job description</h2>
+            <p>Paste the complete description, including responsibilities and requirements.</p>
+          </div>
+        </div>
+        <label class="field-label" for="job-title">Job title <span class="optional">(optional)</span></label>
+        <input class="text-input" id="job-title" name="jobTitle" type="text" placeholder="For example, Junior Software Developer">
+        <label class="field-label" for="job-description">Job description</label>
+        <textarea class="text-input job-description" id="job-description" name="jobDescription" rows="8" placeholder="Paste the job description here..." required></textarea>
+      </div>
+
+      <div class="notice" role="note">
+        <span class="notice-icon" aria-hidden="true">i</span>
+        <p>Your PDF and job description are sent to the server for skill matching. Results are kept in this browser tab.</p>
+      </div>
+      <p id="analysis-error" class="form-error" role="alert" hidden></p>
+      <button class="button button-primary submit-button" type="submit">Analyze resume</button>
+      <a class="back-link" href="dashboard.html">Back to dashboard</a>
+    </form>
+  </main>
+
+  <footer class="app-footer">
+    <p>Resume Analyzer</p>
+    <a href="index.html">Back to home</a>
+  </footer>
+  <script src="../js/auth.js"></script>
+  <script src="../js/analysis.js"></script>
+</body>
+</html>

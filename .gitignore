@@ -1,0 +1,7 @@
+.idea/
+.github/modernize/
+out/
+target/
+*.class
+*.log
+*.pdf

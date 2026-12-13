@@ -1,0 +1,281 @@
+/* ---------- Auth pages ---------- */
+:root {
+  --ink: #10223a;
+  --muted: #5d6b7e;
+  --bg: #f2f4f7;
+  --white: #ffffff;
+  --brand: #1f4fd8;
+  --brand-dark: #173da8;
+  --line: #d9dfe7;
+  --danger: #b4401c;
+  --google: #ffffff;
+  --facebook: #1877f2;
+  --linkedin: #0a66c2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.auth-page {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.75rem, 3vh, 2rem) 1rem;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 380px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 1.4rem 1.2rem;
+  box-shadow: 0 18px 35px rgba(16, 34, 58, 0.08);
+}
+
+.auth-card h1 {
+  margin: 0 0 0.5rem;
+  text-align: center;
+  font-size: 2rem;
+  line-height: 1.15;
+}
+
+.subtitle {
+  margin: 0 0 1.5rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.demo-notice {
+  margin: 0 0 1rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #d6e2ff;
+  border-radius: 8px;
+  background: #f6f8ff;
+  color: #30466b;
+  font-size: 0.82rem;
+}
+
+.social-auth {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.social-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.7rem 0.9rem;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.social-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(16, 34, 58, 0.06);
+}
+
+.social-icon {
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.social-icon svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+.google-btn {
+  background: var(--google);
+}
+
+.facebook-btn {
+  background: var(--facebook);
+  color: var(--white);
+  border-color: var(--facebook);
+}
+
+.linkedin-btn {
+  background: var(--linkedin);
+  color: var(--white);
+  border-color: var(--linkedin);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  margin: 1rem 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  border-bottom: 1px solid var(--line);
+}
+
+.divider span {
+  padding: 0 0.75rem;
+}
+
+#login-form,
+#signup-form {
+  display: block;
+}
+
+#login-form > div,
+#signup-form > div {
+  margin-bottom: 1rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-weight: 600;
+}
+
+input {
+  width: 100%;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--white);
+}
+
+input:focus-visible {
+  outline: 3px solid rgba(31, 79, 216, 0.18);
+  border-color: var(--brand);
+}
+
+button[type="submit"] {
+  width: 100%;
+  border: 0;
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
+  background: var(--brand);
+  color: var(--white);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+button[type="submit"]:hover {
+  background: var(--brand-dark);
+}
+
+.error {
+  min-height: 1.5rem;
+  margin: 0 0 0.75rem;
+  color: var(--danger);
+  font-size: 0.9rem;
+}
+
+.switch-link {
+  margin-top: 1rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+.switch-link a {
+  color: var(--brand);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.switch-link a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 1.25rem 1rem;
+  }
+}
+
+@media (max-height: 800px) {
+  .auth-page {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .auth-card {
+    padding: 1rem;
+  }
+
+  .auth-card h1 {
+    font-size: 1.7rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .subtitle {
+    margin-bottom: 0.75rem;
+  }
+
+  .social-auth {
+    gap: 0.45rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .social-btn {
+    padding: 0.5rem 0.75rem;
+  }
+
+  .divider {
+    margin: 0.5rem 0;
+  }
+
+  #signup-form > div {
+    margin-bottom: 0.6rem;
+  }
+
+  label {
+    margin-bottom: 0.25rem;
+  }
+
+  input {
+    padding: 0.6rem 0.75rem;
+  }
+
+  .error {
+    min-height: 1.2rem;
+    margin-bottom: 0.4rem;
+  }
+
+  button[type="submit"] {
+    padding: 0.6rem 0.75rem;
+  }
+
+  .switch-link {
+    margin-top: 0.6rem;
+  }
+}

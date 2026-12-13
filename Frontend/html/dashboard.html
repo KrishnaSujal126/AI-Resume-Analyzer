@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Your resume analysis dashboard.">
+  <title>Dashboard - Resume Analyzer</title>
+  <link rel="stylesheet" href="../css/app.css">
+</head>
+<body>
+  <header class="app-header">
+    <a class="brand" href="index.html">Resume Analyzer</a>
+    <nav class="app-nav" aria-label="Main navigation">
+      <a class="active" href="dashboard.html" aria-current="page">Dashboard</a>
+      <a href="analysis.html">New analysis</a>
+      <a href="result.html">Results</a>
+    </nav>
+    <a class="header-link" href="login.html" data-log-out>Log out</a>
+  </header>
+
+  <main class="app-container">
+    <section class="page-heading">
+      <div>
+        <p class="eyebrow">YOUR WORKSPACE</p>
+        <h1>Dashboard</h1>
+        <p class="page-intro">Welcome, <span id="demo-user-name">there</span>. Compare your resume with a job description.</p>
+      </div>
+      <a class="button button-primary" href="analysis.html">Start an analysis <span aria-hidden="true">&rarr;</span></a>
+    </section>
+
+    <section class="stat-grid" aria-label="Analysis overview">
+      <article class="stat-card">
+        <span class="stat-label">Analyses completed</span>
+        <strong class="stat-value" id="analysis-count">0</strong>
+        <span class="stat-note">Requests saved in this tab</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Average match</span>
+        <strong class="stat-value" id="average-match">--</strong>
+        <span class="stat-note">Unavailable until analysis is connected</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Resume files selected</span>
+        <strong class="stat-value" id="resume-count">0</strong>
+        <span class="stat-note">File names only; files are not uploaded</span>
+      </article>
+    </section>
+
+    <section class="content-card history-card">
+      <div class="section-heading">
+        <div>
+          <h2>Recent requests</h2>
+          <p>Your latest resume-to-job comparisons.</p>
+        </div>
+        <a class="text-link" href="result.html">View results</a>
+      </div>
+      <div class="empty-state" id="empty-history">
+        <div class="empty-icon" aria-hidden="true">+</div>
+        <h3>No analyses yet</h3>
+        <p>Start by uploading a resume and adding the job description you want to target.</p>
+        <a class="button button-secondary" href="analysis.html">Create your first analysis</a>
+      </div>
+      <p id="dashboard-error" class="form-error" role="alert" hidden></p>
+      <div id="analysis-history" class="analysis-history" aria-live="polite"></div>
+    </section>
+
+    <section class="tip-card">
+      <div class="tip-mark" aria-hidden="true">i</div>
+      <div>
+        <h2>Make your comparison more useful</h2>
+        <p>Use a text-based PDF resume and include the full job description for a clearer skills comparison.</p>
+      </div>
+      <a class="text-link" href="analysis.html">Start now</a>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Resume Analyzer</p>
+    <a href="index.html">Back to home</a>
+  </footer>
+  <script src="../js/auth.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>
