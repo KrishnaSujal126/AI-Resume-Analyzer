@@ -35,6 +35,7 @@ public class skillMatcher {
         add("Git", "git");
         add("GitHub", "github");
         add("Docker", "docker");
+        add("Kotlin", "kotlin");
         add("AWS", "aws", "amazon web services");
         add("Data Structures", "data structures", "dsa");
         add("OOP", "oop", "oops", "object oriented", "object-oriented");

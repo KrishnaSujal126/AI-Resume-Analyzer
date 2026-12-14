@@ -47,6 +47,7 @@
         document.getElementById('result-score').textContent = `${request.score}%`;
         showSkills('matched-skills', request.matched);
         showSkills('missing-skills', request.missing);
+        document.getElementById('ai-suggestions').textContent = request.suggestions;
       }
 
       titleElement.textContent = typeof request.jobTitle === 'string' ? request.jobTitle : 'Untitled job';

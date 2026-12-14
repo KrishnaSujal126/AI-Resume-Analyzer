@@ -2,6 +2,7 @@ package com.resumeanalyzer.resumeanalyzer.controller;
 
 import com.resumeanalyzer.resumeanalyzer.entity.analysisRecord;
 import com.resumeanalyzer.resumeanalyzer.repository.analysisRepository;
+import com.resumeanalyzer.resumeanalyzer.service.aiService;
 import com.resumeanalyzer.resumeanalyzer.service.skillMatcher;
 
 import java.io.IOException;
@@ -22,12 +23,13 @@ import org.springframework.web.multipart.MultipartFile;
 public class analysisController {
 
     private final analysisRepository repository;
+    private final aiService ai;
 
-    public analysisController(analysisRepository repository) {
+    public analysisController(analysisRepository repository, aiService ai) {
         this.repository = repository;
+        this.ai = ai;
     }
 
-    // Only the logged-in user's history
     @GetMapping
     public List<Map<String, Object>> history(Authentication authentication) {
         return repository.findByUserEmailOrderBySavedAtDesc(authentication.getName())
@@ -47,11 +49,11 @@ public class analysisController {
         try (PDDocument document = Loader.loadPDF(resume.getBytes())) {
             text = new PDFTextStripper().getText(document);
         } catch (IOException e) {
-            return error("Could not read this PDF. Choose a valid PDF without a password.");
+            return error("Could not read this PDF.");
         }
 
         if (text.isBlank()) {
-            return error("No text found in this PDF. Scanned image resumes are not supported.");
+            return error("No text found in this PDF.");
         }
 
         skillMatcher.Result result = skillMatcher.match(text, jobDescription);
@@ -65,9 +67,23 @@ public class analysisController {
                 shorten(String.valueOf(resume.getOriginalFilename())),
                 result.score(),
                 String.join(",", result.matched()),
-                String.join(",", result.missing())));
+                String.join(",", result.missing()),
+                suggest(text, jobDescription)));
 
         return ResponseEntity.ok(toResponse(saved));
+    }
+
+    // If the AI fails, the score is still saved
+    private String suggest(String resume, String jobDescription) {
+        try {
+            return ai.ask("Give 3 short resume improvement tips in plain text. "
+                    + "Do not suggest adding skills the person does not have.\n"
+                    + "RESUME:\n" + resume.replaceAll("\\S+@\\S+|\\+?\\d[\\d -]{8,}\\d", "")
+                    + "\nJOB:\n" + jobDescription);
+        } catch (RuntimeException e) {
+            System.out.println("AI failed: " + e.getMessage());
+            return "AI suggestions are unavailable right now.";
+        }
     }
 
     private Map<String, Object> toResponse(analysisRecord record) {
@@ -78,7 +94,8 @@ public class analysisController {
                 "score", record.getScore(),
                 "matched", split(record.getMatched()),
                 "missing", split(record.getMissing()),
-                "savedAt", record.getSavedAt().toString());
+                "savedAt", record.getSavedAt().toString(),
+                "suggestions", String.valueOf(record.getSuggestions()));
     }
 
     private List<String> split(String skills) {

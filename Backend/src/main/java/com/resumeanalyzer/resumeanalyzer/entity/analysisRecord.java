@@ -29,17 +29,21 @@ public class analysisRecord {
 
     private Instant savedAt;
 
+    @Column(columnDefinition = "TEXT")
+    private String suggestions;
+
     public analysisRecord() {
     }
 
     public analysisRecord(String userEmail, String jobTitle, String resumeName,
-                          int score, String matched, String missing) {
+                          int score, String matched, String missing, String suggestions) {
         this.userEmail = userEmail;
         this.jobTitle = jobTitle;
         this.resumeName = resumeName;
         this.score = score;
         this.matched = matched;
         this.missing = missing;
+        this.suggestions = suggestions;
         this.savedAt = Instant.now();
     }
 
@@ -50,4 +54,5 @@ public class analysisRecord {
     public String getMatched() { return matched; }
     public String getMissing() { return missing; }
     public Instant getSavedAt() { return savedAt; }
+    public String getSuggestions() { return suggestions; }
 }
